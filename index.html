@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirby Dance 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #f8b500 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 1;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Kirby bounce animation */
+        .kirby-body {
+            animation: bounce 0.8s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0) scaleY(1);
+            }
+            50% {
+                transform: translateY(-40px) scaleY(0.95) scaleX(1.05);
+            }
+        }
+
+        /* Arm wave animations */
+        .left-arm {
+            animation: wave-left 0.8s ease-in-out infinite;
+            transform-origin: 180px 220px;
+        }
+
+        .right-arm {
+            animation: wave-right 0.8s ease-in-out infinite;
+            transform-origin: 320px 220px;
+        }
+
+        @keyframes wave-left {
+            0%, 100% {
+                transform: rotate(-20deg);
+            }
+            50% {
+                transform: rotate(-50deg);
+            }
+        }
+
+        @keyframes wave-right {
+            0%, 100% {
+                transform: rotate(20deg);
+            }
+            50% {
+                transform: rotate(50deg);
+            }
+        }
+
+        /* Foot tap animations */
+        .left-foot {
+            animation: tap-left 0.8s ease-in-out infinite;
+            transform-origin: 200px 320px;
+        }
+
+        .right-foot {
+            animation: tap-right 0.8s ease-in-out infinite;
+            transform-origin: 300px 320px;
+        }
+
+        @keyframes tap-left {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(-15deg);
+            }
+        }
+
+        @keyframes tap-right {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(15deg);
+            }
+        }
+
+        /* Cheeks glow */
+        .cheek {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                opacity: 0.4;
+            }
+            to {
+                opacity: 0.7;
+            }
+        }
+
+        /* Stars twinkle */
+        .star {
+            animation: twinkle 1.5s ease-in-out infinite;
+        }
+
+        .star-1 { animation-delay: 0s; }
+        .star-2 { animation-delay: 0.3s; }
+        .star-3 { animation-delay: 0.6s; }
+        .star-4 { animation-delay: 0.9s; }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            animation: sparkle-anim 2s ease-in-out infinite;
+        }
+
+        .sparkle-1 { animation-delay: 0s; }
+        .sparkle-2 { animation-delay: 0.5s; }
+        .sparkle-3 { animation-delay: 1s; }
+        .sparkle-4 { animation-delay: 1.5s; }
+
+        @keyframes sparkle-anim {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+        }
+
+        /* Shadow pulse */
+        .shadow {
+            animation: shadow-pulse 0.8s ease-in-out infinite;
+        }
+
+        @keyframes shadow-pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(0.7);
+                opacity: 0.15;
+            }
+        }
+
+        /* Floating notes */
+        .note {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .note-1 { animation-delay: 0s; }
+        .note-2 { animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(-10deg);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background decoration -->
+            <defs>
+                <radialGradient id="kirbyGradient" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" style="stop-color:#ffb3d1"/>
+                    <stop offset="100%" style="stop-color:#ff6b9d"/>
+                </radialGradient>
+                <filter id="blur">
+                    <feGaussianBlur stdDeviation="2"/>
+                </filter>
+            </defs>
+
+            <!-- Stars -->
+            <g class="star star-1">
+                <polygon points="100,80 105,95 120,95 108,105 112,120 100,110 88,120 92,105 80,95 95,95" fill="#fff" opacity="0.8"/>
+            </g>
+            <g class="star star-2">
+                <polygon points="400,60 405,75 420,75 408,85 412,100 400,90 388,100 392,85 380,75 395,75" fill="#fff" opacity="0.8"/>
+            </g>
+            <g class="star star-3">
+                <polygon points="450,200 453,210 463,210 455,216 458,226 450,220 442,226 445,216 437,210 447,210" fill="#fff" opacity="0.6"/>
+            </g>
+            <g class="star star-4">
+                <polygon points="50,180 53,190 63,190 55,196 58,206 50,200 42,206 45,196 37,190 47,190" fill="#fff" opacity="0.6"/>
+            </g>
+
+            <!-- Music Notes -->
+            <g class="note note-1">
+                <text x="120" y="150" font-size="40" fill="#fff" opacity="0.7">♪</text>
+            </g>
+            <g class="note note-2">
+                <text x="380" y="180" font-size="35" fill="#fff" opacity="0.7">♫</text>
+            </g>
+
+            <!-- Sparkles -->
+            <g class="sparkle sparkle-1">
+                <polygon points="80,300 85,315 100,315 88,325 92,340 80,330 68,340 72,325 60,315 75,315" fill="#ffff99" opacity="0.8"/>
+            </g>
+            <g class="sparkle sparkle-2">
+                <polygon points="420,320 425,335 440,335 428,345 432,360 420,350 408,360 412,345 400,335 415,335" fill="#ffff99" opacity="0.8"/>
+            </g>
+            <g class="sparkle sparkle-3">
+                <polygon points="60,400 63,410 73,410 65,416 68,426 60,420 52,426 55,416 47,410 57,410" fill="#ffff99" opacity="0.8"/>
+            </g>
+            <g class="sparkle sparkle-4">
+                <polygon points="440,400 443,410 453,410 445,416 448,426 440,420 432,426 435,416 427,410 437,410" fill="#ffff99" opacity="0.8"/>
+            </g>
+
+            <!-- Shadow -->
+            <ellipse class="shadow" cx="250" cy="380" rx="80" ry="20" fill="#000" opacity="0.3"/>
+
+            <!-- Kirby Body Group -->
+            <g class="kirby-body">
+                <!-- Left Arm -->
+                <ellipse class="left-arm" cx="160" cy="230" rx="35" ry="45" fill="url(#kirbyGradient)" transform="rotate(-30 160 230)"/>
+
+                <!-- Right Arm -->
+                <ellipse class="right-arm" cx="340" cy="230" rx="35" ry="45" fill="url(#kirbyGradient)" transform="rotate(30 340 230)"/>
+
+                <!-- Left Foot -->
+                <ellipse class="left-foot" cx="210" cy="330" rx="40" ry="30" fill="#e91e63"/>
+
+                <!-- Right Foot -->
+                <ellipse class="right-foot" cx="290" cy="330" rx="40" ry="30" fill="#e91e63"/>
+
+                <!-- Main Body -->
+                <circle cx="250" cy="250" r="110" fill="url(#kirbyGradient)"/>
+
+                <!-- Left Eye -->
+                <ellipse cx="210" cy="230" rx="22" ry="35" fill="#000"/>
+                <ellipse cx="216" cy="220" rx="8" ry="12" fill="#fff"/>
+                <ellipse cx="205" cy="240" rx="5" ry="8" fill="#fff" opacity="0.6"/>
+
+                <!-- Right Eye -->
+                <ellipse cx="290" cy="230" rx="22" ry="35" fill="#000"/>
+                <ellipse cx="296" cy="220" rx="8" ry="12" fill="#fff"/>
+                <ellipse cx="285" cy="240" rx="5" ry="8" fill="#fff" opacity="0.6"/>
+
+                <!-- Cheeks -->
+                <ellipse class="cheek" cx="170" cy="260" rx="20" ry="12" fill="#ff1744" opacity="0.4"/>
+                <ellipse class="cheek" cx="330" cy="260" rx="20" ry="12" fill="#ff1744" opacity="0.4"/>
+
+                <!-- Mouth -->
+                <ellipse cx="250" cy="280" rx="8" ry="12" fill="#000"/>
+                <ellipse cx="250" cy="275" rx="4" ry="6" fill="#ff6b9d"/>
+
+                <!-- Blush lines -->
+                <g stroke="#ff1744" stroke-width="2" opacity="0.3" stroke-linecap="round">
+                    <line x1="155" y1="258" x2="165" y2="262"/>
+                    <line x1="158" y1="265" x2="168" y2="268"/>
+                    <line x1="335" y1="258" x2="345" y2="262"/>
+                    <line x1="332" y1="265" x2="342" y2="268"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+</body>
+</html>
